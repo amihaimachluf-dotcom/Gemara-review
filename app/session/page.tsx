@@ -84,6 +84,8 @@ export default function SessionPage() {
         if (i < exercise.options.length) setSelected(i);
       }
       if (e.key === "Enter") {
+        e.preventDefault();
+        if (e.repeat) return;
         if (answered) next();
         else check();
       }

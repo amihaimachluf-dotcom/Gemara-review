@@ -36,6 +36,8 @@ export interface Exercise {
   correctIndex: number;
   explanation: string;
   sourceQuote: string;
+  /** Indexes of the segments this exercise's sourceQuote is taken from. */
+  segmentIndexes: number[];
   /** For order exercises: option indexes in the correct sequence. */
   correctOrder?: number[];
   hint?: string;

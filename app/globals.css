@@ -21,8 +21,21 @@ html {
   .no-print {
     display: none !important;
   }
-  body {
+  /* Force light colors even in dark mode. */
+  html,
+  body,
+  .dark,
+  .dark body {
     background: white !important;
     color: black !important;
+    color-scheme: light !important;
+  }
+  *,
+  .dark * {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: black !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
   }
 }

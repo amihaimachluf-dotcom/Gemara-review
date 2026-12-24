@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-ui: var(--font-heebo);
+  --font-gemara: var(--font-frank);
+}
+
+html {
+  font-family: var(--font-heebo), system-ui, sans-serif;
+}
+
+.gemara-text {
+  font-family: var(--font-frank), "Noto Serif Hebrew", serif;
+  font-size: var(--gemara-size, 1.25rem);
+  line-height: 1.8;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}

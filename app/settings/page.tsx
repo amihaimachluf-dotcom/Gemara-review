@@ -44,6 +44,7 @@ export default function SettingsPage() {
               <button
                 key={s}
                 type="button"
+                aria-pressed={fontSize === s}
                 onClick={() => changeFontSize(s)}
                 className={`option rounded-lg px-4 py-2 ${
                   fontSize === s ? "option-selected font-bold" : ""

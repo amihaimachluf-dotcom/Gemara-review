@@ -2,10 +2,13 @@ import { buildWhoSaidOptions } from "./session";
 import type { Exercise } from "./types";
 
 /**
- * Exercises for Berakhot 2a. Segment text itself is the real cached text
- * in data/Berakhot.2a.json (see lib/daf-data.ts); segmentIndexes below
- * point into it, and scripts/validate-quotes.mjs checks every sourceQuote
- * against those real segments.
+ * Hand-written exercises for Berakhot 2a, built from the real cached
+ * segments in data/Berakhot.2a.json (see lib/daf-data.ts).
+ * segmentIndexes point into that cache, and scripts/validate-quotes.mjs
+ * checks every sourceQuote against those real Wikisource segments.
+ * Options are shuffled at runtime (lib/session.ts shuffleExercise), so
+ * the authored correctIndex below is not the position shown to the user.
+ * Hints point to a direction/context only — never to the answer itself.
  */
 
 const whoSaidOptions = buildWhoSaidOptions({
@@ -16,7 +19,7 @@ const whoSaidOptions = buildWhoSaidOptions({
   sagesOnAdjacentPages: ["רבי מאיר", "רבי יהודה"],
 });
 
-export const sampleExercises: Exercise[] = [
+export const berakhot2aExercises: Exercise[] = [
   {
     id: "berakhot2a-who-1",
     kind: "who-said",
@@ -27,9 +30,8 @@ export const sampleExercises: Exercise[] = [
     options: [whoSaidOptions[1], whoSaidOptions[2], whoSaidOptions[0], whoSaidOptions[3]],
     correctIndex: 2,
     explanation: "זו שיטת רבי אליעזר במשנה; חכמים עד חצות ורבן גמליאל עד עלות השחר.",
-    sourceQuote:
-      "עד סוף האשמורה הראשונה דברי רבי אליעזר וחכמים אומרים עד חצות רבן גמליאל אומר עד שיעלה עמוד השחר",
-    hint: "השיטה המחמירה ביותר מבין השלוש במשנה.",
+    sourceQuote: "עד סוף האשמורה הראשונה דברי רבי אליעזר וחכמים אומרים עד חצות רבן גמליאל אומר עד שיעלה עמוד השחר",
+    hint: "חשוב על שלוש השיטות במשנה ועל סדר הזמנים מהמוקדם למאוחר.",
     segmentIndexes: [0, 1, 2],
     dueRank: 1,
   },
@@ -48,6 +50,7 @@ export const sampleExercises: Exercise[] = [
     correctIndex: 3,
     explanation: "הקושיא היא על סדר המשנה: היה ראוי לפתוח בשחרית, של בוקר.",
     sourceQuote: "ותו מאי שנא דתני בערבית ברישא לתני דשחרית ברישא",
+    hint: "חשוב מה היה הסדר הצפוי במשנה שפותחת את המסכת.",
     segmentIndexes: [6],
     dueRank: 2,
   },
@@ -65,8 +68,8 @@ export const sampleExercises: Exercise[] = [
     correctIndex: 1,
     correctOrder: [1, 2, 0],
     explanation: "קודם הקושיא על מה עומד התנא, אחר כך התירוץ מהפסוק, ולבסוף התירוץ הנוסף מברייתו של עולם.",
-    sourceQuote:
-      "תנא היכא קאי דקתני מאימתי... תנא אקרא קאי דכתיב בשכבך ובקומך... ואי בעית אימא יליף מברייתו של עולם",
+    sourceQuote: "תנא היכא קאי דקתני מאימתי... תנא אקרא קאי דכתיב בשכבך ובקומך... ואי בעית אימא יליף מברייתו של עולם",
+    hint: "עקוב אחרי המעבר משאלה על נקודת הפתיחה, דרך הפסוק, לתירוץ נוסף.",
     segmentIndexes: [5, 7, 8],
     dueRank: 3,
   },
@@ -81,6 +84,7 @@ export const sampleExercises: Exercise[] = [
     correctIndex: 1,
     explanation: "זמן שכיבה מתחיל משעה שהכהנים נכנסים לאכול בתרומתן.",
     sourceQuote: "משעה שהכהנים נכנסים לאכול בתרומתן",
+    hint: "חשוב על סימן זמן שקשור לאכילה בטהרה.",
     segmentIndexes: [0],
     dueRank: 4,
   },
@@ -95,7 +99,7 @@ export const sampleExercises: Exercise[] = [
     correctIndex: 3,
     explanation: "מאי שנא = מה שונה, במה שונה הדבר הזה מההוא.",
     sourceQuote: "מאי שנא דתני בערבית ברישא",
-    hint: "שנא בארמית = שונה.",
+    hint: "חשוב מה הגמרא מנסה לברר לגבי בחירת סדר המשנה.",
     segmentIndexes: [6],
     dueRank: 5,
   },
@@ -114,33 +118,162 @@ export const sampleExercises: Exercise[] = [
     correctIndex: 2,
     explanation: "התנא עומד על הפסוק בשכבך ובקומך, וזמן שכיבה הוא משעה שהכהנים נכנסים לאכול בתרומתן.",
     sourceQuote: "והכי קתני זמן קריאת שמע דשכיבה אימת משעה שהכהנים נכנסין לאכול בתרומתן",
+    hint: "חשוב על המילים בפסוק שמהן לומד התנא את זמן הקריאה.",
     segmentIndexes: [7],
     dueRank: 6,
+  },
+  {
+    id: "berakhot2a-who-2",
+    kind: "who-said",
+    kindLabel: "מי אמר",
+    ref: "ברכות ב.",
+    prompt: "מי אמר שזמן קריאת שמע בערבית הוא עד חצות?",
+    quote: "עד חצות",
+    options: ["רבי אליעזר", "חכמים", "רבן גמליאל", "רבי מאיר"],
+    correctIndex: 1,
+    explanation: "חכמים אומרים עד חצות; רבי אליעזר עד סוף האשמורה הראשונה ורבן גמליאל עד עלות השחר.",
+    sourceQuote: "וחכמים אומרים עד חצות",
+    hint: "חשוב על סדר שלוש השיטות במשנה, מהמוקדם למאוחר.",
+    segmentIndexes: [1],
+    dueRank: 7,
+  },
+  {
+    id: "berakhot2a-comp-2",
+    kind: "comprehension",
+    kindLabel: "שאלת הבנה",
+    ref: "ברכות ב.",
+    prompt: "בני רבן גמליאל באו מבית המשתה ואמרו שלא קראו את שמע. מה אמר להם אביהם?",
+    options: [
+      "עבר הזמן ואינכם חייבים עוד לקרות",
+      "אם לא עלה עמוד השחר, חייבים אתם לקרות",
+      "קראו בבוקר פעמיים כנגד הערב",
+      "עד חצות הייתם חייבים, ומעכשיו פטורים",
+    ],
+    correctIndex: 1,
+    explanation: "רבן גמליאל אמר לבניו: אם לא עלה עמוד השחר חייבין אתם לקרות, כשיטתו שזמן הקריאה עד עלות השחר.",
+    sourceQuote: "מעשה ובאו בניו מבית המשתה אמרו לו לא קרינו את שמע אמר להם אם לא עלה עמוד השחר חייבין אתם לקרות",
+    hint: "חשוב על הגבול המאוחר ביותר שהוזכר במשנה.",
+    segmentIndexes: [3],
+    dueRank: 8,
+  },
+  {
+    id: "berakhot2a-comp-3",
+    kind: "comprehension",
+    kindLabel: "שאלת הבנה",
+    ref: "ברכות ב.",
+    prompt: "אם מצותן של כל הדברים שמנתה המשנה היא עד עלות השחר, למה אמרו חכמים עד חצות?",
+    options: [
+      "כדי להרחיק אדם מן העבירה",
+      "מפני שעד חצות הוא זמן שכיבה מן התורה",
+      "כדי שיספיקו הכהנים לאכול תרומה",
+      "מפני שבחצות מתחלפות האשמורות",
+    ],
+    correctIndex: 0,
+    explanation: "חכמים אמרו עד חצות כסייג, כדי להרחיק אדם מן העבירה, אף שמן הדין הזמן עד עלות השחר.",
+    sourceQuote: "אם כן למה אמרו חכמים עד חצות כדי להרחיק אדם מן העבירה",
+    hint: "חשוב למה חכמים לפעמים מקדימים גבול מעשי לגבול שמן הדין.",
+    segmentIndexes: [4],
+    dueRank: 9,
+  },
+  {
+    id: "berakhot2a-cloze-2",
+    kind: "cloze",
+    kindLabel: "השלמת מילה",
+    ref: "ברכות ב.",
+    prompt: "השלם את המילים החסרות מהמשנה.",
+    quote: "הקטר חלבים ואברים מצותן עד שיעלה ____",
+    options: ["צאת הכוכבים", "עמוד השחר", "חצות הלילה", "השמש"],
+    correctIndex: 1,
+    explanation: "הקטר חלבים ואברים מצותן עד שיעלה עמוד השחר.",
+    sourceQuote: "הקטר חלבים ואברים מצותן עד שיעלה עמוד השחר",
+    hint: "חשוב על סוף הלילה, כפי שהוא מופיע גם בתחילת המשנה.",
+    segmentIndexes: [4],
+    dueRank: 10,
+  },
+  {
+    id: "berakhot2a-aramaic-2",
+    kind: "aramaic",
+    kindLabel: "תרגום ארמית",
+    ref: "ברכות ב.",
+    prompt: "מה פירוש הביטוי בהקשרו בגמרא?",
+    quote: "מלתא אגב אורחיה קמשמע לן",
+    options: [
+      "דבר זה בא ללמדנו את עיקר הדין",
+      "על הדרך, בדרך אגב, משמיע לנו דבר",
+      "דבר זה נאמר בדרך שאלה",
+      "אגב הדרך שמענו את הדבר מבחוץ",
+    ],
+    correctIndex: 1,
+    explanation: "אגב אורחיה = על הדרך, בדרך אגב: המשנה משמיעה לנו דבר נוסף תוך כדי עיסוק בעניין אחר.",
+    sourceQuote: "מלתא אגב אורחיה קמשמע לן",
+    hint: "פרק את הביטוי למילים וחשוב מה כל חלק מוסיף.",
+    segmentIndexes: [12],
+    dueRank: 11,
+  },
+  {
+    id: "berakhot2a-kushia-2",
+    kind: "kushia-terutz",
+    kindLabel: "מה הקושיא",
+    ref: "ברכות ב.",
+    prompt: "הגמרא שואלת על לשון המשנה ״משעה שהכהנים נכנסים לאכול בתרומתן״ — מה הקושיא?",
+    options: [
+      "למה הכהנים אוכלים תרומה בלילה ולא ביום",
+      "למה המשנה לא אמרה במפורש ״משעת צאת הכוכבים״",
+      "למה זמן שכיבה מתחיל לפני שקיעת החמה",
+      "למה הכהנים נכנסים לאכול לפני קריאת שמע",
+    ],
+    correctIndex: 1,
+    explanation: "הקושיא: הרי כהנים אוכלים תרומה משעת צאת הכוכבים, אז למה לא נקטה המשנה זמן מפורש זה במקום הסימן של הכהנים.",
+    sourceQuote: "מכדי כהנים אימת קא אכלי תרומה משעת צאת הכוכבים לתני משעת צאת הכוכבים",
+    hint: "חשוב מה היה אפשר לכתוב במשנה במפורש במקום הסימן.",
+    segmentIndexes: [11],
+    dueRank: 12,
+  },
+  {
+    id: "berakhot2a-comp-4",
+    kind: "comprehension",
+    kindLabel: "שאלת הבנה",
+    ref: "ברכות ב.",
+    prompt: "מה מלמדת המשנה בדרך אגב, לפי הגמרא, בעניין הכהן שטבל?",
+    options: [
+      "שביאת השמש אינה מעכבת אותו מלאכול בתרומה",
+      "שהכפרה אינה מעכבת אותו מלאכול בתרומה",
+      "שכהן שטבל חייב להמתין עד חצות",
+      "שאכילת תרומה מותרת רק אחרי קריאת שמע",
+    ],
+    correctIndex: 1,
+    explanation: "הגמרא: והא קמשמע לן דכפרה לא מעכבא — ביאת שמשו מעכבתו מלאכול בתרומה, ואין כפרתו מעכבתו.",
+    sourceQuote: "והא קמשמע לן דכפרה לא מעכבא כדתניא ובא השמש וטהר ביאת שמשו מעכבתו מלאכול בתרומה ואין כפרתו מעכבתו מלאכול בתרומה",
+    hint: "חשוב מה מעכב את הכהן ומה אינו מעכב, לפי הברייתא המצוטטת.",
+    segmentIndexes: [12],
+    dueRank: 13,
+    isNew: true,
+  },
+  {
+    id: "berakhot2a-order-2",
+    kind: "order",
+    kindLabel: "סדר השקלא וטריא",
+    ref: "ברכות ב.",
+    prompt: "סדר את שלבי המהלך על סדר הברכות במשנה, בהקשה על השלבים לפי הסדר.",
+    options: [
+      "עד דקאי בשחרית פריש מילי דשחרית והדר פריש מילי דערבית",
+      "אי הכי סיפא דקתני בשחר מברך שתים לפניה ואחת לאחריה ובערב מברך שתים לפניה ושתים לאחריה לתני דערבית ברישא",
+      "תנא פתח בערבית והדר תני בשחרית",
+    ],
+    correctIndex: 1,
+    correctOrder: [1, 2, 0],
+    explanation: "קודם הקושיא מהסיפא על סדר ברכות שחרית וערבית, אחר כך התירוץ שהתנא פתח בערבית והדר תני בשחרית, ולבסוף: עד דקאי בשחרית פריש מילי דשחרית והדר פריש מילי דערבית.",
+    sourceQuote: "אי הכי סיפא דקתני בשחר מברך שתים לפניה ואחת לאחריה ובערב מברך שתים לפניה ושתים לאחריה לתני דערבית ברישא... תנא פתח בערבית והדר תני בשחרית עד דקאי בשחרית פריש מילי דשחרית והדר פריש מילי דערבית",
+    hint: "עקוב אחרי המעבר מקושיא על סדר הברכות לתירוץ על סדר הדיון.",
+    segmentIndexes: [9, 10],
+    dueRank: 14,
     isNew: true,
   },
 ];
 
-/** Sample home/progress numbers for stage 1. */
-export const sampleStats = {
-  masechet: "ברכות",
-  range: "ב. – ה.",
-  mode: "בקיאות",
-  dueReviews: 24,
-  streakDays: 5,
-  minutesEstimate: 7,
-};
-
-export type DafStatus = "learned" | "reviewing" | "acquired" | "new";
-
-export const sampleProgress: { daf: string; status: DafStatus }[] = [
-  { daf: "ב.", status: "acquired" },
-  { daf: "ב:", status: "reviewing" },
-  { daf: "ג.", status: "reviewing" },
-  { daf: "ג:", status: "learned" },
-  { daf: "ד.", status: "learned" },
-  { daf: "ד:", status: "new" },
-  { daf: "ה.", status: "new" },
-  { daf: "ה:", status: "new" },
-];
-
+/**
+ * Masechtot offered in the material picker. Only ברכות (from ב.) has
+ * cached data so far; the picker and home/session screens say so
+ * honestly for every other selection (see lib/storage.ts).
+ */
 export const masechtot = ["ברכות", "בבא מציעא", "כתובות", "קידושין", "סוכה", "מגילה"];

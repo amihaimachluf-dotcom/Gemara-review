@@ -3,6 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { masechtot } from "@/lib/sample-data";
+import { modeDescription } from "@/lib/session";
+import {
+  loadMaterial,
+  materialHasData,
+  materialLabel,
+  normalizeDaf,
+  saveMaterial,
+} from "@/lib/storage";
 import { Divider } from "@/components/Ornaments";
 
 export default function ChoosePage() {
@@ -13,25 +21,25 @@ export default function ChoosePage() {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    const raw = localStorage.getItem("gemara-material");
-    if (raw) {
-      try {
-        const m = JSON.parse(raw);
-        if (m.masechet) setMasechet(m.masechet);
-        if (m.fromDaf) setFromDaf(m.fromDaf);
-        if (m.toDaf) setToDaf(m.toDaf);
-        if (m.mode) setMode(m.mode);
-      } catch {
-        // ignore broken saved state
-      }
-    }
+    const m = loadMaterial();
+    setMasechet(m.masechet);
+    setFromDaf(m.fromDaf);
+    setToDaf(m.toDaf);
+    setMode(m.mode);
   }, []);
 
+  const selection = {
+    masechet,
+    fromDaf: normalizeDaf(fromDaf),
+    toDaf: normalizeDaf(toDaf),
+    mode,
+  };
+  const hasData = materialHasData(selection);
+
   function save() {
-    localStorage.setItem(
-      "gemara-material",
-      JSON.stringify({ masechet, fromDaf, toDaf, mode })
-    );
+    saveMaterial(selection);
+    setFromDaf(selection.fromDaf);
+    setToDaf(selection.toDaf);
     setSaved(true);
   }
 
@@ -47,10 +55,11 @@ export default function ChoosePage() {
 
       <label className="block">
         <span className="mb-1 block font-medium">מסכת</span>
-        <select className={inputCls} value={masechet} onChange={(e) => setMasechet(e.target.value)}>
+        <select className={inputCls} value={masechet} onChange={(e) => { setMasechet(e.target.value); setSaved(false); }}>
           {masechtot.map((m) => (
             <option key={m} value={m}>
               {m}
+              {m !== "ברכות" ? " (אין נתונים עדיין)" : ""}
             </option>
           ))}
         </select>
@@ -59,27 +68,35 @@ export default function ChoosePage() {
       <div className="grid grid-cols-2 gap-4">
         <label className="block">
           <span className="mb-1 block font-medium">מדף</span>
-          <input className={inputCls} value={fromDaf} onChange={(e) => setFromDaf(e.target.value)} />
+          <input className={inputCls} value={fromDaf} onChange={(e) => { setFromDaf(e.target.value); setSaved(false); }} placeholder="ב." />
         </label>
         <label className="block">
           <span className="mb-1 block font-medium">עד דף</span>
-          <input className={inputCls} value={toDaf} onChange={(e) => setToDaf(e.target.value)} />
+          <input className={inputCls} value={toDaf} onChange={(e) => { setToDaf(e.target.value); setSaved(false); }} placeholder="ה." />
         </label>
       </div>
+      <p className="muted -mt-3 text-sm">
+        פורמט דף: ב. לעמוד א׳, ב: לעמוד ב׳ — אפשר גם לכתוב 2 או 2a (יישמר
+        כב.) ו־2b (יישמר כב:). כרגע יש נתונים רק לברכות ב.
+        {normalizeDaf(fromDaf) !== fromDaf.trim() && fromDaf.trim()
+          ? ` ״${fromDaf.trim()}״ יישמר כ־${normalizeDaf(fromDaf)}.`
+          : ""}
+      </p>
 
       <fieldset>
         <legend className="mb-2 font-medium">סוג הלימוד</legend>
         <div className="grid grid-cols-2 gap-3">
           {(
             [
-              ["bekiyut", "בקיאות", "מי אמר, מה הדין, סדר המהלך"],
-              ["iyun", "עיון", "קושיא ותירוץ, מהלך הסוגיה"],
+              ["bekiyut", "בקיאות", modeDescription.bekiyut],
+              ["iyun", "עיון", modeDescription.iyun],
             ] as const
           ).map(([value, label, desc]) => (
             <button
               key={value}
               type="button"
-              onClick={() => setMode(value)}
+              aria-pressed={mode === value}
+              onClick={() => { setMode(value); setSaved(false); }}
               className={`option rounded-xl p-4 text-start ${
                 mode === value ? "option-selected" : ""
               }`}
@@ -91,21 +108,52 @@ export default function ChoosePage() {
         </div>
       </fieldset>
 
+      <p className="muted -mt-3 text-sm">
+        המצב משנה את הסדר בתוך תרגילי החזרה בלבד: חייבי־חזרה באים קודם,
+        תרגילים שנדחו מהסשן הקודם אחריהם, וחומר חדש תמיד אחרון — בשני
+        המצבים. (תרגיל חדש שנדחה מהסשן הקודם מקבל מקום מובטח בסשן הבא,
+        כדי שלא יידחה שוב ושוב.)
+      </p>
+
+      {hasData ? (
+        <p className="notice rounded-xl px-4 py-3 text-sm">
+          לחומר זה יש נתונים: טקסט ותרגילים על ברכות ב.
+          {selection.toDaf !== "ב."
+            ? " לשאר הטווח שבחרת אין עדיין נתונים במטמון."
+            : ""}{" "}
+          בסשן, חומר חדש בא תמיד אחרי תרגילי החזרה.
+        </p>
+      ) : (
+        <p className="notice rounded-xl px-4 py-3 text-sm">
+          אין עדיין נתונים לחומר זה ({materialLabel(selection)}). במטמון יש כרגע
+          טקסט ותרגילים רק לברכות ב. — אם תשמור בחירה זו, לא יוצג סשן על חומר
+          אחר במקומה.
+        </p>
+      )}
+
       <button
         type="button"
         onClick={save}
         className="btn-gold font-display w-full px-6 py-4 text-xl"
       >
-        שמור והתחל
+        שמור{hasData ? " והתחל" : ""}
       </button>
-      {saved && (
-        <p className="text-center">
-          נשמר.{" "}
-          <Link href="/session" className="link-gold">
-            לחזרה של היום
-          </Link>
-        </p>
-      )}
+      {saved &&
+        (hasData ? (
+          <p className="text-center">
+            נשמר.{" "}
+            <Link href="/session" className="link-gold">
+              לחזרה של היום
+            </Link>
+          </p>
+        ) : (
+          <p className="text-center">
+            נשמר. אין עדיין נתונים לחומר זה, לכן אין סשן להתחיל.{" "}
+            <Link href="/" className="link-gold">
+              לבית
+            </Link>
+          </p>
+        ))}
     </div>
   );
 }

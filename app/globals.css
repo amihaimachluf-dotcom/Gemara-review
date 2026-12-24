@@ -20,7 +20,7 @@
   --surface-2: #f6edd7;
   --ink: #1c2440;
   --ink-soft: #4a4a63;
-  --gold: #a9821d;
+  --gold: #7a5c10;
   --gold-bright: #c9a227;
   --gold-pale: #e8c766;
   --frame: rgba(169, 130, 29, 0.55);
@@ -94,7 +94,10 @@ body {
 }
 
 .foil {
-  background: linear-gradient(100deg, #8a6a14 0%, var(--gold-bright) 30%, var(--gold-pale) 50%, var(--gold-bright) 70%, #8a6a14 100%);
+  /* Light-mode foil: every stop is dark enough for >=4.5:1 on the
+     parchment card (lightest stop #7d5f11). The pale gold centre is
+     kept for dark mode only, where it has ample contrast. */
+  background: linear-gradient(100deg, #6e520d 0%, #7a5c10 30%, #7d5f11 50%, #7a5c10 70%, #6e520d 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -112,6 +115,14 @@ body {
 .dark .link-gold {
   color: var(--gold-bright);
 }
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.dark :focus-visible {
+  outline-color: var(--gold-bright);
+}
+
 .link-gold:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -209,7 +220,11 @@ body {
 .btn-gold {
   border-radius: 0.8rem;
   border: 1px solid #8a6a14;
-  background: linear-gradient(180deg, var(--gold-pale), var(--gold-bright) 45%, var(--gold) 100%);
+  /* Bottom stop is a fixed #b08a1e, not var(--gold): in light mode
+     --gold is #7a5c10, only 2.75:1 against the dark button text.
+     Every stop here is >=5.3:1 against #241a04 in both modes
+     (light: #e8c766/#c9a227/#b08a1e, dark: #f0d98c/#e8c766/#b08a1e). */
+  background: linear-gradient(180deg, var(--gold-pale), var(--gold-bright) 45%, #b08a1e 100%);
   color: #241a04;
   font-weight: 800;
   box-shadow:

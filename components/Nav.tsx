@@ -25,6 +25,7 @@ export default function Nav() {
             <Link
               key={l.href}
               href={l.href}
+              aria-current={pathname === l.href ? "page" : undefined}
               className={pathname === l.href ? "nav-active" : undefined}
             >
               {l.label}

@@ -17,7 +17,7 @@ const frank = Frank_Ruhl_Libre({
 
 export const metadata: Metadata = {
   title: "חזרה יומית — תרגול גמרא",
-  description: "חזרה יומית של 7 דקות על מה שכבר למדת",
+  description: "חזרה יומית על מה שכבר למדת — כ־11–15 דקות, עם חזרות תיקון בתוך הסשן",
   manifest: "/manifest.webmanifest",
 };
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { berakhot2aExercises } from "@/lib/sample-data";
+import { berakhot2aExercises } from "@/lib/catalog";
 import { currentDaf } from "@/lib/daf-data";
 import {
   computeStreak,
@@ -50,15 +50,32 @@ export default function ProgressPage() {
     (id) => berakhot2aExercises.find((e) => e.id === id) ?? []
   );
   const everNeededReturn = history.some((s) => s.attempts.some(needsReturn));
-  // "Acquired" is claimed only when every exercise was answered
-  // known-correct ("ידעתי", correct, no hint/skip) on the first
-  // presentation of a session on at least two distinct days.
+  // "Acquired" is per segment (the generated pool has many variants,
+  // so requiring every variant would never be reached): a segment is
+  // acquired after known-correct ("ידעתי", correct, no hint/skip)
+  // answers on single-segment exercises covering it, on the first
+  // presentation of a session, on at least two distinct days.
   // In-session correction repeats and correct guesses never count.
-  const acquired =
-    berakhot2aExercises.length > 0 &&
-    berakhot2aExercises.every(
-      (e) => (byExercise.get(e.id)?.knownCorrectDays.size ?? 0) >= 2
-    );
+  const segmentKnownDays = new Map<number, Set<string>>();
+  for (const e of berakhot2aExercises) {
+    if (e.segmentIndexes.length !== 1) continue;
+    const p = byExercise.get(e.id);
+    if (!p) continue;
+    const seg = e.segmentIndexes[0];
+    const days = segmentKnownDays.get(seg) ?? new Set<string>();
+    p.knownCorrectDays.forEach((d) => days.add(d));
+    segmentKnownDays.set(seg, days);
+  }
+  const acquiredSegments = [...segmentKnownDays.values()].filter(
+    (days) => days.size >= 2
+  ).length;
+  const acquired = totalSegments > 0 && acquiredSegments >= totalSegments;
+  // List only exercises actually answered or owed a return; the full
+  // generated pool is a candidate pool, not a checklist.
+  const returningIdSet = new Set(returning.map((e) => e.id));
+  const listed = berakhot2aExercises.filter(
+    (e) => byExercise.has(e.id) || returningIdSet.has(e.id)
+  );
   const dafStatus =
     answered.length === 0
       ? "טרם התחלת"
@@ -87,8 +104,9 @@ export default function ProgressPage() {
       {history.length === 0 ? (
         <section className="card corners p-6">
           <p>
-            עוד לא סיימת סשן, אז אין התקדמות להציג — הרצף 0, ו־0 מתוך{" "}
-            {berakhot2aExercises.length} תרגילי ברכות ב. נענו.
+            עוד לא סיימת סשן, אז אין התקדמות להציג — הרצף 0, ו־0 תרגילים
+            נענו מתוך מאגר של {berakhot2aExercises.length} תרגילי ברכות ב.
+            אפשריים (הסשן בוחר מהם בכל הרצה).
           </p>
           {materialHasData(material) && (
             <Link href="/session" className="btn-gold mt-4 inline-block px-6 py-3">
@@ -118,7 +136,9 @@ export default function ProgressPage() {
               </p>
             </div>
             <div className="card-plain p-5">
-              <p className="muted text-sm">תרגילים שנענו (ברכות ב.)</p>
+              <p className="muted text-sm">
+                תרגילים שנענו (ברכות ב., מתוך מאגר אפשרי)
+              </p>
               <p className="mt-1 text-xl font-bold">
                 {answered.length} מתוך {berakhot2aExercises.length}
               </p>
@@ -136,13 +156,16 @@ export default function ProgressPage() {
               ברכות ב. — {dafStatus}
             </h2>
             <p className="muted mb-3 text-sm">
-              הדף יסומן ״נרכש״ רק אחרי שכל תרגיל נענה ״ידעתי וצדקתי״ (בלי
-              ניחוש, בלי רמז) בהצגה הראשונה של הסשן בשני ימים שונים — חזרת
-              תיקון בתוך סשן לא נספרת, כי זו לא שליפה מרווחת.
+              הדף יסומן ״נרכש״ רק אחרי שכל מקטע נענה ״ידעתי וצדקתי״ (בלי
+              ניחוש, בלי רמז) בתרגיל על אותו מקטע, בהצגה הראשונה של הסשן,
+              בשני ימים שונים — חזרת תיקון בתוך סשן לא נספרת, כי זו לא
+              שליפה מרווחת. עד כה נרכשו {acquiredSegments} מתוך{" "}
+              {totalSegments} מקטעים. הרשימה שלמטה היא התרגילים שנענו או
+              שמחכים לחזרה, לא כל המאגר.
               זה הדף היחיד עם נתונים במטמון כרגע; לדפים אחרים אין עדיין נתונים.
             </p>
             <ul className="space-y-2">
-              {berakhot2aExercises.map((e) => {
+              {listed.map((e) => {
                 const p = byExercise.get(e.id);
                 return (
                   <li
@@ -159,6 +182,9 @@ export default function ProgressPage() {
                       {e.kindLabel} · {e.ref}
                     </span>{" "}
                     — {e.prompt}
+                    {e.quote && (
+                      <span className="gemara-text"> ״{e.quote}״</span>
+                    )}
                     <span className="muted block text-sm">
                       {!p
                         ? "טרם נענה"
@@ -183,6 +209,7 @@ export default function ProgressPage() {
                 {returning.map((e) => (
                   <li key={e.id}>
                     {e.kindLabel} · {e.ref} — {e.prompt}
+                  {e.quote && <span className="gemara-text"> ״{e.quote}״</span>}
                   </li>
                 ))}
               </ul>

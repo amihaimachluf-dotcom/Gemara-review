@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { berakhot2aExercises } from "@/lib/sample-data";
+import { berakhot2aExercises } from "@/lib/catalog";
 import {
   lastSession,
   loadHistory,
@@ -94,6 +94,7 @@ export default function SummaryPage() {
                   {deferred.map((e) => (
                     <li key={e.id}>
                       {e.kindLabel} · {e.ref} — {e.prompt}
+                  {e.quote && <span className="gemara-text"> ״{e.quote}״</span>}
                     </li>
                   ))}
                 </ul>
@@ -114,6 +115,7 @@ export default function SummaryPage() {
                   {returning.map((e) => (
                     <li key={e.id}>
                       {e.kindLabel} · {e.ref} — {e.prompt}
+                  {e.quote && <span className="gemara-text"> ״{e.quote}״</span>}
                     </li>
                   ))}
                 </ul>

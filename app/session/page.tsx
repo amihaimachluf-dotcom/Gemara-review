@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { berakhot2aExercises } from "@/lib/sample-data";
+import { buildSessionExercises } from "@/lib/catalog";
 import {
   canAdmitFromPool,
   canScheduleCorrection,
@@ -118,12 +118,23 @@ export default function SessionPage() {
       return;
     }
     const history = loadHistory();
-    const returning = new Set(returningExerciseIds(history));
-    const deferred = new Set(lastDeferredExerciseIds(history));
+    const returningIds = returningExerciseIds(history);
+    const deferredIds = lastDeferredExerciseIds(history);
+    const returning = new Set(returningIds);
+    const deferred = new Set(deferredIds);
     const seen = seenExerciseIds(history);
+    // This run's catalog: hand-written kushia/comprehension plus a
+    // varied selection of generated exercises (order / who-said /
+    // cloze / aramaic), regenerated with fresh distractors so the set
+    // is not memorized. Deferred exercises are must-include first
+    // (promised a slot in this session), then returning ones.
+    const sessionExercises = buildSessionExercises([
+      ...deferredIds,
+      ...returningIds,
+    ]);
     // "New" is not forever: an exercise answered in an earlier
     // session is a review exercise now.
-    const effective = berakhot2aExercises.map((e) => ({
+    const effective = sessionExercises.map((e) => ({
       ...e,
       isNew: e.isNew === true && !seen.has(e.id),
     }));

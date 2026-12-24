@@ -1,0 +1,780 @@
+{
+  "entries": [
+    {
+      "distractors": [
+        "היכן עומד",
+        "מה שואל",
+        "לאן הולך"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "היכא קאי",
+      "translation": "על מה עומד / מה נקודת המוצא שלו"
+    },
+    {
+      "distractors": [
+        "שמקשה",
+        "שמתרץ",
+        "שמוכיח"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "דקתני",
+      "translation": "ששונה / שאומר במשנה"
+    },
+    {
+      "distractors": [
+        "אבל",
+        "לכן",
+        "כלומר"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "ותו",
+      "translation": "ועוד"
+    },
+    {
+      "distractors": [
+        "מי שונה",
+        "מה נשתנה",
+        "מה ההלכה"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "מאי שנא",
+      "translation": "מה שונה / במה שונה"
+    },
+    {
+      "distractors": [
+        "בסוף",
+        "באמצע",
+        "בעיקר הדין"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "ברישא",
+      "translation": "בתחילה / בראש"
+    },
+    {
+      "distractors": [
+        "שילמד",
+        "שישנן",
+        "שיפסוק"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "לתני",
+      "translation": "שישנה / שיאמר במשנה"
+    },
+    {
+      "distractors": [
+        "קורא הפסוק",
+        "מקשה עליו",
+        "מפרש מילה־מילה"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "אקרא קאי",
+      "translation": "עומד על הפסוק / נסמך על הכתוב"
+    },
+    {
+      "distractors": [
+        "והרי שונה",
+        "וכך מקשה",
+        "וכך נפסק"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "והכי קתני",
+      "translation": "וכך שונה / וכך יש להבין את המשנה"
+    },
+    {
+      "distractors": [
+        "ואם תרצה, הקשה",
+        "ואי אפשר לומר כך",
+        "ויש אומרים אחרים"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "ואי בעית אימא",
+      "translation": "ואם תרצה, אמור (תירוץ נוסף)"
+    },
+    {
+      "distractors": [
+        "מלמד",
+        "חוזר",
+        "שוכח"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "יליף",
+      "translation": "לומד / מסיק"
+    },
+    {
+      "distractors": [
+        "אם לא",
+        "היכן נאמר",
+        "אף על פי כן"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "אי הכי",
+      "translation": "אם כך / אם כן"
+    },
+    {
+      "distractors": [
+        "ההתחלה",
+        "האמצע",
+        "העיקר"
+      ],
+      "occursIn": [
+        "Berakhot.2a",
+        "Berakhot.2b"
+      ],
+      "phrase": "סיפא",
+      "translation": "הסוף / החלק האחרון"
+    },
+    {
+      "distractors": [
+        "וחזר בו",
+        "והקדים",
+        "והידר"
+      ],
+      "occursIn": [
+        "Berakhot.2a",
+        "Berakhot.2b"
+      ],
+      "phrase": "והדר",
+      "translation": "ואחר כך"
+    },
+    {
+      "distractors": [
+        "מפריד בין הדברים",
+        "מרבה דברים",
+        "מסכם את הדברים בקצרה"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "פריש מילי",
+      "translation": "מפרש את הדברים / מבאר את העניין"
+    },
+    {
+      "distractors": [
+        "אמר האדון",
+        "אמרו כולם",
+        "אמר לעצמו"
+      ],
+      "occursIn": [
+        "Berakhot.2a",
+        "Berakhot.2b"
+      ],
+      "phrase": "אמר מר",
+      "translation": "אמר החכם (ציטוט דברי תנא או משנה)"
+    },
+    {
+      "distractors": [
+        "מכאן",
+        "כדי כך",
+        "מכל מקום"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "מכדי",
+      "translation": "הרי / שהרי"
+    },
+    {
+      "distractors": [
+        "אכלו",
+        "יאכלו",
+        "מאכילים"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "קא אכלי",
+      "translation": "אוכלים"
+    },
+    {
+      "distractors": [
+        "דבר עיקרי",
+        "דבר בשאלה",
+        "דבר מבחוץ"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "מלתא אגב אורחיה",
+      "translation": "דבר בדרך אגב / על הדרך"
+    },
+    {
+      "distractors": [
+        "שומע מאיתנו",
+        "מקשה לנו",
+        "חוזר על השאלה"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "קמשמע לן",
+      "translation": "משמיע לנו / מלמד אותנו"
+    },
+    {
+      "distractors": [
+        "מקדימה",
+        "מבטלת",
+        "מתירה"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "מעכבא",
+      "translation": "מעכבת / מונעת"
+    },
+    {
+      "distractors": [
+        "כפי ששנינו במשנה",
+        "כפי שאמרו האמוראים",
+        "כפי שכתוב בתורה"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "כדתניא",
+      "translation": "כפי ששנינו בברייתא"
+    },
+    {
+      "distractors": [
+        "ומה אמר",
+        "ומתי",
+        "ולאיזה צורך"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "וממאי",
+      "translation": "ומנין / וממה אתה מסיק"
+    },
+    {
+      "distractors": [
+        "ההוא",
+        "אחד מהם",
+        "כל אחד"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "והאי",
+      "translation": "וזה / והזה"
+    },
+    {
+      "distractors": [
+        "בערב שבת",
+        "בין הערבים",
+        "בערבות"
+      ],
+      "occursIn": [
+        "Berakhot.2a",
+        "Berakhot.2b"
+      ],
+      "phrase": "בערבין",
+      "translation": "בערב / בערבים"
+    },
+    {
+      "distractors": [
+        "שכתבו",
+        "שייכתב",
+        "שבמשנה"
+      ],
+      "occursIn": [
+        "Berakhot.2a"
+      ],
+      "phrase": "דכתיב",
+      "translation": "שכתוב / שנאמר בכתוב"
+    },
+    {
+      "distractors": [
+        "היכן",
+        "למה",
+        "כמה"
+      ],
+      "occursIn": [
+        "Berakhot.2a",
+        "Berakhot.3a"
+      ],
+      "phrase": "אימת",
+      "translation": "מתי"
+    },
+    {
+      "distractors": [
+        "טהר האיש",
+        "טהר הכלי",
+        "היום טמא"
+      ],
+      "occursIn": [
+        "Berakhot.2a",
+        "Berakhot.2b"
+      ],
+      "phrase": "טהר יומא",
+      "translation": "טהר היום / האיר היום"
+    },
+    {
+      "distractors": [
+        "בוודאי",
+        "לכן",
+        "אף על פי כן"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "דילמא",
+      "translation": "שמא / אולי"
+    },
+    {
+      "distractors": [
+        "יקרא את הפסוק בקול",
+        "אמר הכתוב במפורש",
+        "יאמר התנא במשנה"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "לימא קרא",
+      "translation": "יאמר הכתוב / היה הכתוב צריך לומר"
+    },
+    {
+      "distractors": [
+        "כמו שאמרו חכמים במשנה",
+        "כמו שכתוב בתורה",
+        "כפי שאמר אדם אחד"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "כדאמרי אינשי",
+      "translation": "כמו שאומרים אנשים (פתגם)"
+    },
+    {
+      "distractors": [
+        "במערב בבל",
+        "בבית המדרש שבמערב העיר",
+        "לעת ערב"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "במערבא",
+      "translation": "בארץ ישראל (במערב)"
+    },
+    {
+      "distractors": [
+        "לא הסכימו לדבר",
+        "לא שמעו בקולו",
+        "שמעו ושכחו"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "לא שמיע להו",
+      "translation": "לא שמעו / לא היה ידוע להם"
+    },
+    {
+      "distractors": [
+        "שמע ממנו את הדברים",
+        "הקשה מכאן",
+        "אין מכאן ראיה"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "שמע מינה",
+      "translation": "שמע מכאן / למד מכאן"
+    },
+    {
+      "distractors": [
+        "וזרקו אותו",
+        "והשיבו לו תירוץ",
+        "ודחו את דבריו לגמרי"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "ורמינהו",
+      "translation": "והקשו עליו סתירה ממקור אחר"
+    },
+    {
+      "distractors": [
+        "מסכימה",
+        "מפרשת",
+        "מוסיפה"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "פליגא",
+      "translation": "חולקת / חלוקה על"
+    },
+    {
+      "distractors": [
+        "על הברייתא",
+        "כמו במשנתנו",
+        "אחרי משנתנו"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "אמתניתין",
+      "translation": "על משנתנו"
+    },
+    {
+      "distractors": [
+        "שיעור קטן",
+        "זמן מאוחר יותר",
+        "מחלוקת אחת"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "חד שיעורא",
+      "translation": "שיעור אחד / אותו זמן"
+    },
+    {
+      "distractors": [
+        "וכאשר אמרת בוודאי",
+        "ואי אפשר לומר",
+        "וכך נפסק להלכה"
+      ],
+      "occursIn": [
+        "Berakhot.2b",
+        "Berakhot.3a"
+      ],
+      "phrase": "וכי תימא",
+      "translation": "ואם תאמר"
+    },
+    {
+      "distractors": [
+        "בוא והקשה",
+        "שמע ואל תשיב",
+        "כך שמענו מרבו"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "תא שמע",
+      "translation": "בוא ושמע (ראיה ממקור)"
+    },
+    {
+      "distractors": [
+        "עלה לרגל",
+        "סילק את דעתו מן העניין",
+        "כך היא המסקנה"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "קא סלקא דעתך",
+      "translation": "עלה על דעתך / סברת בתחילה"
+    },
+    {
+      "distractors": [
+        "אין זה",
+        "דומה בלבד",
+        "כך אמרנו בתחילה"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "היינו",
+      "translation": "זהו / הוא הוא"
+    },
+    {
+      "distractors": [
+        "יחד",
+        "בעיקר",
+        "בתחילה"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "לחוד",
+      "translation": "בנפרד / לבד"
+    },
+    {
+      "distractors": [
+        "מי מהם אמר",
+        "כמה מהם",
+        "כל אחד מהם"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "הי מנייהו",
+      "translation": "איזה מהם"
+    },
+    {
+      "distractors": [
+        "בוודאי כך נפסק",
+        "אין זה מסתבר",
+        "כך שמענו במסורת"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "מסתברא",
+      "translation": "מסתבר / נראה יותר"
+    },
+    {
+      "distractors": [
+        "אמר לו בקיצור",
+        "אמר לו שוב",
+        "לא אמר לו דבר"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "שפיר קאמר ליה",
+      "translation": "יפה אמר לו / צדק בדבריו"
+    },
+    {
+      "distractors": [
+        "כך הקשה לו",
+        "כך שמע ממנו",
+        "לא כך אמר לו"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "הכי קאמר ליה",
+      "translation": "כך אמר לו"
+    },
+    {
+      "distractors": [
+        "מי אמר לך",
+        "האם שמעת",
+        "כך סברנו כולנו"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "מי סברת",
+      "translation": "האם סברת"
+    },
+    {
+      "distractors": [
+        "אמרתי בעבר",
+        "אומר לאחרים",
+        "איני אומר"
+      ],
+      "occursIn": [
+        "Berakhot.2b"
+      ],
+      "phrase": "קא אמינא",
+      "translation": "אני אומר"
+    },
+    {
+      "distractors": [
+        "תירוץ",
+        "ראיה",
+        "מחלוקת"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "קשיא",
+      "translation": "קשה / יש קושיא"
+    },
+    {
+      "distractors": [
+        "שני אמוראים",
+        "שתי ברייתות",
+        "שלושה תנאים"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "תרי תנאי",
+      "translation": "שני תנאים"
+    },
+    {
+      "distractors": [
+        "כנגד שיטת",
+        "בשם כל החכמים",
+        "אחרי דברי"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "אליבא",
+      "translation": "לפי שיטת / לדעת"
+    },
+    {
+      "distractors": [
+        "ואם תרצה, הקשה",
+        "ויש אומרים אחרים",
+        "אי אפשר לומר כך"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "ואיבעית אימא",
+      "translation": "ואם תרצה, אמור (תירוץ נוסף)"
+    },
+    {
+      "distractors": [
+        "מה אמר בקול",
+        "מה הקשה",
+        "מה תירץ"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "מאי קסבר",
+      "translation": "מה סבר / מהי שיטתו"
+    },
+    {
+      "distractors": [
+        "שאין",
+        "שהיו בעבר בלבד",
+        "שיהיו לעתיד"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "דאיכא",
+      "translation": "שיש / שקיימים"
+    },
+    {
+      "distractors": [
+        "ברקיע",
+        "בארץ ישראל בלבד",
+        "בדרך"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "בארעא",
+      "translation": "בארץ / בעולם הזה"
+    },
+    {
+      "distractors": [
+        "זמן קבוע",
+        "מקום",
+        "טעם"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "סימנא",
+      "translation": "סימן"
+    },
+    {
+      "distractors": [
+        "בוקר",
+        "צהריים",
+        "בין השמשות בלבד"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "אורתא",
+      "translation": "לילה / ערב"
+    },
+    {
+      "distractors": [
+        "לילה",
+        "שחר",
+        "ערב"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "יממא",
+      "translation": "יום"
+    },
+    {
+      "distractors": [
+        "מה המקור לדין",
+        "מי אמר את הדבר",
+        "מתי נפסק כך"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "למאי נפקא מינה",
+      "translation": "למה זה נוגע / מה ההבדל המעשי"
+    },
+    {
+      "distractors": [
+        "למי שלומד",
+        "למי שהולך בדרך",
+        "למי שאינו יודע"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "למאן דגני",
+      "translation": "למי שישן"
+    },
+    {
+      "distractors": [
+        "בשם כל החכמים",
+        "נגד דעת רב",
+        "אחרי מות רב"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "משמיה דרב",
+      "translation": "משמו של רב"
+    },
+    {
+      "distractors": [
+        "שנינו במשנה",
+        "אמרו האמוראים",
+        "כך כתוב בתורה"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "תניא",
+      "translation": "שנינו בברייתא"
+    },
+    {
+      "distractors": [
+        "אמרו האמוראים",
+        "כך כתוב בתורה",
+        "שנו התלמידים לפני רבם בלבד"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "תנו רבנן",
+      "translation": "שנו חכמים (פתיחת ברייתא)"
+    },
+    {
+      "distractors": [
+        "ויצא ידי חובה",
+        "ויפסוק לו",
+        "וידחה אותו"
+      ],
+      "occursIn": [
+        "Berakhot.3a"
+      ],
+      "phrase": "ותיפוק ליה",
+      "translation": "ולמה צריך / הרי אפשר ללמוד מכך"
+    }
+  ],
+  "note": "מילון ביטויים ארמיים מוכן ובדוק ביד: ביטוי -> תרגום עברי + 3 מסיחים סבירים. כל ביטוי מופיע בפועל בטקסט ברכות ב. / ב: / ג. שבמטמון (Wikisource Talmud Bavli, CC BY-SA); scripts/validate-quotes.mjs בודק את ההופעה ואת שדה occursIn מול הקבצים במטמון. המילון משמש לתרגילי תרגום ארמית ולרמזים (גילוי פירוש ביטוי אחר בקטע, בלי לגלות את התשובה)."
+}

@@ -249,34 +249,10 @@ export function shuffleExercise(
 }
 
 /**
- * Build the 4 options for a "who said it" exercise.
- *
- * Rules (user additions, stage 1):
- * - Prefer sages who appear on the same page (daf).
- * - If the page has fewer than 4 sages, fill from adjacent pages
- *   in the same masechet.
- * - Never include a name that appears inside the quote itself
- *   (it would give the answer away), except the correct speaker.
+ * Build the 4 options for a "who said it" exercise: prefer sages from
+ * the same page, fill from adjacent pages in the same masechet, never
+ * include a name that appears inside the quote itself. Implemented in
+ * lib/exercise-engine.mjs (shared with the quote validator) and
+ * re-exported here.
  */
-export function buildWhoSaidOptions(params: {
-  correctSpeaker: string;
-  quote: string;
-  sagesOnPage: string[];
-  sagesOnAdjacentPages: string[];
-}): string[] {
-  const { correctSpeaker, quote, sagesOnPage, sagesOnAdjacentPages } = params;
-  const seen = new Set<string>([correctSpeaker]);
-  const distractors: string[] = [];
-
-  for (const pool of [sagesOnPage, sagesOnAdjacentPages]) {
-    for (const name of pool) {
-      if (distractors.length >= 3) break;
-      if (seen.has(name)) continue;
-      if (quote.includes(name)) continue;
-      seen.add(name);
-      distractors.push(name);
-    }
-  }
-
-  return [correctSpeaker, ...distractors];
-}
+export { buildWhoSaidOptions } from "./exercise-engine.mjs";

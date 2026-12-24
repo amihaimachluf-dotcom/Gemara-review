@@ -1,40 +1,23 @@
-import { buildWhoSaidOptions } from "./session";
 import type { Exercise } from "./types";
 
 /**
- * Hand-written exercises for Berakhot 2a, built from the real cached
- * segments in data/Berakhot.2a.json (see lib/daf-data.ts).
- * segmentIndexes point into that cache, and scripts/validate-quotes.mjs
- * checks every sourceQuote against those real Wikisource segments.
- * Options are shuffled at runtime (lib/session.ts shuffleExercise), so
- * the authored correctIndex below is not the position shown to the user.
- * Hints point to a direction/context only — never to the answer itself.
+ * Hand-written kushia-terutz / comprehension exercises for Berakhot 2a
+ * (stage 5 material, written early). Order / who-said / cloze / aramaic
+ * exercises are no longer hand-written: lib/exercise-engine.mjs
+ * generates them deterministically from the real cached segments, the
+ * checked manual tags (data/Berakhot.2a.tags.json) and the checked
+ * aramaic dictionary (data/aramaic-dictionary.json). See lib/catalog.ts
+ * for how a session combines these with a varied generated selection.
+ *
+ * segmentIndexes point into data/Berakhot.2a.json, and
+ * scripts/validate-quotes.mjs checks every sourceQuote (hand-written
+ * and generated) against those real Wikisource segments. Options are
+ * shuffled at runtime (lib/session.ts shuffleExercise), so the authored
+ * correctIndex below is not the position shown to the user. Hints point
+ * to a direction/context only — never to the answer itself.
  */
 
-const whoSaidOptions = buildWhoSaidOptions({
-  correctSpeaker: "רבי אליעזר",
-  quote: "עד סוף האשמורה הראשונה",
-  sagesOnPage: ["חכמים", "רבן גמליאל"],
-  // Page alone has fewer than 4 sages, so fill from adjacent pages.
-  sagesOnAdjacentPages: ["רבי מאיר", "רבי יהודה"],
-});
-
-export const berakhot2aExercises: Exercise[] = [
-  {
-    id: "berakhot2a-who-1",
-    kind: "who-said",
-    kindLabel: "מי אמר",
-    ref: "ברכות ב.",
-    prompt: "מי אמר שזמן קריאת שמע בערבית הוא עד סוף האשמורה הראשונה?",
-    quote: "עד סוף האשמורה הראשונה",
-    options: [whoSaidOptions[1], whoSaidOptions[2], whoSaidOptions[0], whoSaidOptions[3]],
-    correctIndex: 2,
-    explanation: "זו שיטת רבי אליעזר במשנה; חכמים עד חצות ורבן גמליאל עד עלות השחר.",
-    sourceQuote: "עד סוף האשמורה הראשונה דברי רבי אליעזר וחכמים אומרים עד חצות רבן גמליאל אומר עד שיעלה עמוד השחר",
-    hint: "חשוב על שלוש השיטות במשנה ועל סדר הזמנים מהמוקדם למאוחר.",
-    segmentIndexes: [0, 1, 2],
-    dueRank: 1,
-  },
+export const berakhot2aHandExercises: Exercise[] = [
   {
     id: "berakhot2a-kushia-1",
     kind: "kushia-terutz",
@@ -55,55 +38,6 @@ export const berakhot2aExercises: Exercise[] = [
     dueRank: 2,
   },
   {
-    id: "berakhot2a-order-1",
-    kind: "order",
-    kindLabel: "סדר השקלא וטריא",
-    ref: "ברכות ב.",
-    prompt: "סדר את שלבי המהלך בסדר הנכון, בהקשה על השלבים לפי הסדר.",
-    options: [
-      "יליף מברייתו של עולם",
-      "תנא היכא קאי דקתני מאימתי",
-      "תנא אקרא קאי דכתיב בשכבך ובקומך",
-    ],
-    correctIndex: 1,
-    correctOrder: [1, 2, 0],
-    explanation: "קודם הקושיא על מה עומד התנא, אחר כך התירוץ מהפסוק, ולבסוף התירוץ הנוסף מברייתו של עולם.",
-    sourceQuote: "תנא היכא קאי דקתני מאימתי... תנא אקרא קאי דכתיב בשכבך ובקומך... ואי בעית אימא יליף מברייתו של עולם",
-    hint: "עקוב אחרי המעבר משאלה על נקודת הפתיחה, דרך הפסוק, לתירוץ נוסף.",
-    segmentIndexes: [5, 7, 8],
-    dueRank: 3,
-  },
-  {
-    id: "berakhot2a-cloze-1",
-    kind: "cloze",
-    kindLabel: "השלמת מילה",
-    ref: "ברכות ב.",
-    prompt: "השלם את המילה החסרה מהמשנה.",
-    quote: "משעה שהכהנים נכנסים לאכול ב____",
-    options: ["מעשרן", "תרומתן", "פסחיהן", "קדשיהן"],
-    correctIndex: 1,
-    explanation: "זמן שכיבה מתחיל משעה שהכהנים נכנסים לאכול בתרומתן.",
-    sourceQuote: "משעה שהכהנים נכנסים לאכול בתרומתן",
-    hint: "חשוב על סימן זמן שקשור לאכילה בטהרה.",
-    segmentIndexes: [0],
-    dueRank: 4,
-  },
-  {
-    id: "berakhot2a-aramaic-1",
-    kind: "aramaic",
-    kindLabel: "תרגום ארמית",
-    ref: "ברכות ב.",
-    prompt: "מה פירוש הביטוי?",
-    quote: "מאי שנא",
-    options: ["מי שונה", "מה נשתנה הלילה הזה", "מהו השינוי בהלכה", "מה שונה / במה שונה"],
-    correctIndex: 3,
-    explanation: "מאי שנא = מה שונה, במה שונה הדבר הזה מההוא.",
-    sourceQuote: "מאי שנא דתני בערבית ברישא",
-    hint: "חשוב מה הגמרא מנסה לברר לגבי בחירת סדר המשנה.",
-    segmentIndexes: [6],
-    dueRank: 5,
-  },
-  {
     id: "berakhot2a-comp-1",
     kind: "comprehension",
     kindLabel: "שאלת הבנה",
@@ -121,21 +55,6 @@ export const berakhot2aExercises: Exercise[] = [
     hint: "חשוב על המילים בפסוק שמהן לומד התנא את זמן הקריאה.",
     segmentIndexes: [7],
     dueRank: 6,
-  },
-  {
-    id: "berakhot2a-who-2",
-    kind: "who-said",
-    kindLabel: "מי אמר",
-    ref: "ברכות ב.",
-    prompt: "מי אמר שזמן קריאת שמע בערבית הוא עד חצות?",
-    quote: "עד חצות",
-    options: ["רבי אליעזר", "חכמים", "רבן גמליאל", "רבי מאיר"],
-    correctIndex: 1,
-    explanation: "חכמים אומרים עד חצות; רבי אליעזר עד סוף האשמורה הראשונה ורבן גמליאל עד עלות השחר.",
-    sourceQuote: "וחכמים אומרים עד חצות",
-    hint: "חשוב על סדר שלוש השיטות במשנה, מהמוקדם למאוחר.",
-    segmentIndexes: [1],
-    dueRank: 7,
   },
   {
     id: "berakhot2a-comp-2",
@@ -176,41 +95,6 @@ export const berakhot2aExercises: Exercise[] = [
     dueRank: 9,
   },
   {
-    id: "berakhot2a-cloze-2",
-    kind: "cloze",
-    kindLabel: "השלמת מילה",
-    ref: "ברכות ב.",
-    prompt: "השלם את המילים החסרות מהמשנה.",
-    quote: "הקטר חלבים ואברים מצותן עד שיעלה ____",
-    options: ["צאת הכוכבים", "עמוד השחר", "חצות הלילה", "השמש"],
-    correctIndex: 1,
-    explanation: "הקטר חלבים ואברים מצותן עד שיעלה עמוד השחר.",
-    sourceQuote: "הקטר חלבים ואברים מצותן עד שיעלה עמוד השחר",
-    hint: "חשוב על סוף הלילה, כפי שהוא מופיע גם בתחילת המשנה.",
-    segmentIndexes: [4],
-    dueRank: 10,
-  },
-  {
-    id: "berakhot2a-aramaic-2",
-    kind: "aramaic",
-    kindLabel: "תרגום ארמית",
-    ref: "ברכות ב.",
-    prompt: "מה פירוש הביטוי בהקשרו בגמרא?",
-    quote: "מלתא אגב אורחיה קמשמע לן",
-    options: [
-      "דבר זה בא ללמדנו את עיקר הדין",
-      "על הדרך, בדרך אגב, משמיע לנו דבר",
-      "דבר זה נאמר בדרך שאלה",
-      "אגב הדרך שמענו את הדבר מבחוץ",
-    ],
-    correctIndex: 1,
-    explanation: "אגב אורחיה = על הדרך, בדרך אגב: המשנה משמיעה לנו דבר נוסף תוך כדי עיסוק בעניין אחר.",
-    sourceQuote: "מלתא אגב אורחיה קמשמע לן",
-    hint: "פרק את הביטוי למילים וחשוב מה כל חלק מוסיף.",
-    segmentIndexes: [12],
-    dueRank: 11,
-  },
-  {
     id: "berakhot2a-kushia-2",
     kind: "kushia-terutz",
     kindLabel: "מה הקושיא",
@@ -247,26 +131,6 @@ export const berakhot2aExercises: Exercise[] = [
     hint: "חשוב מה מעכב את הכהן ומה אינו מעכב, לפי הברייתא המצוטטת.",
     segmentIndexes: [12],
     dueRank: 13,
-    isNew: true,
-  },
-  {
-    id: "berakhot2a-order-2",
-    kind: "order",
-    kindLabel: "סדר השקלא וטריא",
-    ref: "ברכות ב.",
-    prompt: "סדר את שלבי המהלך על סדר הברכות במשנה, בהקשה על השלבים לפי הסדר.",
-    options: [
-      "עד דקאי בשחרית פריש מילי דשחרית והדר פריש מילי דערבית",
-      "אי הכי סיפא דקתני בשחר מברך שתים לפניה ואחת לאחריה ובערב מברך שתים לפניה ושתים לאחריה לתני דערבית ברישא",
-      "תנא פתח בערבית והדר תני בשחרית",
-    ],
-    correctIndex: 1,
-    correctOrder: [1, 2, 0],
-    explanation: "קודם הקושיא מהסיפא על סדר ברכות שחרית וערבית, אחר כך התירוץ שהתנא פתח בערבית והדר תני בשחרית, ולבסוף: עד דקאי בשחרית פריש מילי דשחרית והדר פריש מילי דערבית.",
-    sourceQuote: "אי הכי סיפא דקתני בשחר מברך שתים לפניה ואחת לאחריה ובערב מברך שתים לפניה ושתים לאחריה לתני דערבית ברישא... תנא פתח בערבית והדר תני בשחרית עד דקאי בשחרית פריש מילי דשחרית והדר פריש מילי דערבית",
-    hint: "עקוב אחרי המעבר מקושיא על סדר הברכות לתירוץ על סדר הדיון.",
-    segmentIndexes: [9, 10],
-    dueRank: 14,
     isNew: true,
   },
 ];

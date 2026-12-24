@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { berakhot2aExercises } from "@/lib/sample-data";
+import {
+  berakhot2aExercises,
+  SESSION_EXERCISE_COUNT,
+} from "@/lib/catalog";
 import { MAX_REVIEWS_PER_SESSION } from "@/lib/session";
 import { currentDaf } from "@/lib/daf-data";
 import {
@@ -38,7 +41,10 @@ export default function HomePage() {
     (id) => berakhot2aExercises.find((e) => e.id === id) ?? []
   );
   const everNeededReturn = history.some((s) => s.attempts.some(needsReturn));
-  const exerciseCount = berakhot2aExercises.length;
+  // A session presents SESSION_EXERCISE_COUNT exercises selected from
+  // the generated pool + hand-written ones; the pool itself is larger
+  // and the selection varies between runs.
+  const exerciseCount = SESSION_EXERCISE_COUNT;
   // Realistic pace: marking confidence, answering and reading the
   // explanation takes roughly 45-60 seconds per presentation, and a
   // session runs from all first tries up to the 20-presentation cap
@@ -63,7 +69,8 @@ export default function HomePage() {
           <>
             <p className="muted">
               עד {exerciseCount} תרגילים על ברכות ב. ({modeLabel[material.mode]}),
-              במכסה של {MAX_REVIEWS_PER_SESSION} הצגות כולל חזרות תיקון —
+              נבחרים בכל הרצה ממאגר תרגילים שנוצרים מהטקסט עצמו, במכסה של{" "}
+              {MAX_REVIEWS_PER_SESSION} הצגות כולל חזרות תיקון —
               כ־{minutesLow}–{minutesHigh} דקות. אם יהיו הרבה טעויות, חלק
               מהתרגילים האחרונים יידחו לסשן הבא כדי שכל טעות תקבל חזרת תיקון.
               {returning.length > 0
@@ -146,6 +153,7 @@ export default function HomePage() {
               {returning.map((e) => (
                 <li key={e.id}>
                   {e.kindLabel} · {e.ref} — {e.prompt}
+                  {e.quote && <span className="gemara-text"> ״{e.quote}״</span>}
                 </li>
               ))}
             </ul>

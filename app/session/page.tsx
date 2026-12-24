@@ -5,6 +5,7 @@ import Link from "next/link";
 import { sampleExercises } from "@/lib/sample-data";
 import { buildSessionQueue } from "@/lib/session";
 import type { Exercise } from "@/lib/types";
+import { Divider, Medallion } from "@/components/Ornaments";
 
 export default function SessionPage() {
   const queue = useMemo(() => buildSessionQueue(sampleExercises), []);
@@ -96,14 +97,18 @@ export default function SessionPage() {
 
   if (done) {
     return (
-      <div className="space-y-4 text-center">
-        <h1 className="text-2xl font-bold">החזרה הושלמה</h1>
+      <div className="card corners space-y-4 p-8 text-center">
+        <div className="flex justify-center">
+          <Medallion label="✓" size={88} />
+        </div>
+        <h1 className="foil font-display text-3xl font-bold">החזרה הושלמה</h1>
+        <Divider />
         <p>
           {correctCount} מתוך {exercises.length} נכון.
         </p>
         <Link
           href="/summary"
-          className="inline-block rounded-xl bg-amber-700 px-6 py-3 font-bold text-white hover:bg-amber-800"
+          className="btn-gold inline-block px-6 py-3"
         >
           לסיכום הסשן
         </Link>
@@ -123,7 +128,7 @@ export default function SessionPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between text-sm text-stone-500 dark:text-stone-400">
+      <div className="muted flex items-center justify-between text-sm">
         <span>
           תרגיל {index + 1} מתוך {exercises.length}
         </span>
@@ -132,23 +137,23 @@ export default function SessionPage() {
           {isNewMaterial ? " · חומר חדש" : " · חזרה"}
         </span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800">
+      <div className="progress-track h-2.5 overflow-hidden rounded-full">
         <div
-          className="h-full bg-amber-600 transition-all"
+          className="progress-bar h-full transition-all"
           style={{ width: `${((index + (answered ? 1 : 0)) / exercises.length) * 100}%` }}
         />
       </div>
 
       {isNewMaterial && index > 0 && (
-        <p className="rounded-xl bg-amber-50 px-4 py-2 text-sm dark:bg-amber-950">
+        <p className="notice rounded-xl px-4 py-2 text-sm">
           מכסת החזרות הושלמה — עכשיו מקטע חדש.
         </p>
       )}
 
-      <section className="rounded-2xl border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
-        <h1 className="text-xl font-bold">{exercise.prompt}</h1>
+      <section className="card corners p-6">
+        <h1 className="font-display text-xl font-bold">{exercise.prompt}</h1>
         {exercise.quote && (
-          <p className="gemara-text mt-4 rounded-xl bg-stone-100 px-4 py-3 dark:bg-stone-800">
+          <p className="gemara-text quote-box mt-4 rounded-xl px-4 py-3">
             {exercise.quote}
           </p>
         )}
@@ -160,14 +165,11 @@ export default function SessionPage() {
             const isCorrectOption = isOrder
               ? exercise.correctOrder?.[pickedOrderPos] === i
               : i === exercise.correctIndex;
-            let cls =
-              "border-stone-300 bg-white hover:border-amber-600 dark:border-stone-700 dark:bg-stone-900";
-            if (answered && isCorrectOption)
-              cls = "border-green-600 bg-green-50 dark:bg-green-950";
+            let cls = "option";
+            if (answered && isCorrectOption) cls = "option option-correct";
             else if (answered && isPicked && !isCorrectOption)
-              cls = "border-red-600 bg-red-50 dark:bg-red-950";
-            else if (isPicked)
-              cls = "border-amber-700 bg-amber-50 dark:border-amber-500 dark:bg-amber-950";
+              cls = "option option-wrong";
+            else if (isPicked) cls = "option option-selected";
 
             return (
               <button
@@ -183,15 +185,15 @@ export default function SessionPage() {
                     setSelected(i);
                   }
                 }}
-                className={`gemara-text block w-full rounded-xl border px-4 py-3 text-start ${cls}`}
+                className={`gemara-text block w-full rounded-xl px-4 py-3 text-start ${cls}`}
               >
                 {isOrder && pickedOrderPos >= 0 && (
-                  <span className="ms-0 me-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-700 text-sm font-bold text-white">
+                  <span className="medallion ms-0 me-2 inline-flex h-7 w-7 items-center justify-center align-middle text-sm font-bold">
                     {pickedOrderPos + 1}
                   </span>
                 )}
                 {!isOrder && (
-                  <span className="me-2 text-sm text-stone-400">{i + 1}.</span>
+                  <span className="muted me-2 text-sm">{i + 1}.</span>
                 )}
                 {option}
               </button>
@@ -202,12 +204,12 @@ export default function SessionPage() {
         {exercise.hint && !answered && (
           <div className="mt-4">
             {showHint ? (
-              <p className="text-sm text-stone-600 dark:text-stone-400">רמז: {exercise.hint}</p>
+              <p className="muted text-sm">רמז: {exercise.hint}</p>
             ) : (
               <button
                 type="button"
                 onClick={() => setShowHint(true)}
-                className="text-sm font-medium text-amber-700 dark:text-amber-400"
+                className="link-gold text-sm"
               >
                 רמז
               </button>
@@ -218,14 +220,12 @@ export default function SessionPage() {
         {answered && (
           <div
             className={`mt-5 rounded-xl px-4 py-3 ${
-              wasCorrect
-                ? "bg-green-50 dark:bg-green-950"
-                : "bg-red-50 dark:bg-red-950"
+              wasCorrect ? "feedback-correct" : "feedback-wrong"
             }`}
           >
             <p className="font-bold">{wasCorrect ? "נכון." : "לא נכון."}</p>
             <p className="mt-1">{exercise.explanation}</p>
-            <p className="gemara-text mt-2 border-s-4 border-amber-600 ps-3 text-stone-700 dark:text-stone-300">
+            <p className="gemara-text quote-box mt-2 rounded-lg px-3 py-2">
               {exercise.sourceQuote}
             </p>
           </div>
@@ -236,7 +236,7 @@ export default function SessionPage() {
             type="button"
             onClick={reportError}
             disabled={reported}
-            className="text-sm text-stone-500 underline disabled:no-underline dark:text-stone-400"
+            className="muted text-sm underline disabled:no-underline"
           >
             {reported ? "הדיווח נשמר" : "דווח על טעות"}
           </button>
@@ -244,7 +244,7 @@ export default function SessionPage() {
             <button
               type="button"
               onClick={next}
-              className="rounded-xl bg-amber-700 px-6 py-3 font-bold text-white hover:bg-amber-800"
+              className="btn-gold px-6 py-3"
             >
               {index + 1 >= exercises.length ? "סיום" : "הבא"}
             </button>
@@ -253,7 +253,7 @@ export default function SessionPage() {
               type="button"
               onClick={check}
               disabled={isOrder ? orderPicked.length !== exercise.options.length : selected === null}
-              className="rounded-xl bg-amber-700 px-6 py-3 font-bold text-white hover:bg-amber-800 disabled:opacity-40"
+              className="btn-gold px-6 py-3"
             >
               בדוק
             </button>
@@ -261,7 +261,7 @@ export default function SessionPage() {
         </div>
       </section>
 
-      <p className="text-sm text-stone-500 dark:text-stone-400">
+      <p className="muted text-sm">
         מקלדת: 1–4 לבחירה, Enter לבדיקה ולהמשך.
       </p>
     </div>

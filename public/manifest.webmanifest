@@ -1,1 +1,1 @@
-{"background_color":"#fafaf9","dir":"rtl","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"/icon.svg","type":"image/svg+xml"}],"lang":"he","name":"חזרה יומית — תרגול גמרא","short_name":"חזרה יומית","start_url":"/","theme_color":"#b45309"}
+{"background_color": "#0b1226", "dir": "rtl", "display": "standalone", "icons": [{"purpose": "any", "sizes": "any", "src": "/icon.svg", "type": "image/svg+xml"}], "lang": "he", "name": "חזרה יומית — תרגול גמרא", "short_name": "חזרה יומית", "start_url": "/", "theme_color": "#0b1226"}

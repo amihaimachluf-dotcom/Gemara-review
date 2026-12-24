@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#b45309"/><text x="50" y="68" font-size="52" text-anchor="middle" fill="#fff7ed" font-family="serif" font-weight="bold">ח</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="80%">
+      <stop offset="0%" stop-color="#1d2c5c"/>
+      <stop offset="60%" stop-color="#101c42"/>
+      <stop offset="100%" stop-color="#070d1d"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a9821d"/>
+      <stop offset="50%" stop-color="#e8c766"/>
+      <stop offset="100%" stop-color="#a9821d"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <rect x="26" y="26" width="460" height="460" rx="76" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <rect x="44" y="44" width="424" height="424" rx="62" fill="none" stroke="#c9a227" stroke-width="2" opacity="0.7"/>
+  <g fill="none" stroke="#e8c766" stroke-width="4" stroke-linecap="round">
+    <path d="M120 62 H86 Q62 62 62 86 V120"/>
+    <path d="M392 62 H426 Q450 62 450 86 V120"/>
+    <path d="M120 450 H86 Q62 450 62 426 V392"/>
+    <path d="M392 450 H426 Q450 450 450 426 V392"/>
+  </g>
+  <circle cx="256" cy="256" r="132" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <circle cx="256" cy="256" r="114" fill="none" stroke="#e8c766" stroke-width="2" stroke-dasharray="3 9" opacity="0.8"/>
+  <text x="256" y="322" font-size="170" text-anchor="middle" fill="url(#gold)" font-family="serif" font-weight="bold">ח</text>
+</svg>

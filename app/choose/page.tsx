@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { masechtot } from "@/lib/sample-data";
+import { Divider } from "@/components/Ornaments";
 
 export default function ChoosePage() {
   const [masechet, setMasechet] = useState("ברכות");
@@ -34,13 +35,13 @@ export default function ChoosePage() {
     setSaved(true);
   }
 
-  const inputCls =
-    "w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base dark:border-stone-700 dark:bg-stone-900";
+  const inputCls = "input-field w-full rounded-xl px-4 py-3 text-base";
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">בחירת חומר</h1>
-      <p className="text-stone-600 dark:text-stone-400">
+      <h1 className="foil font-display text-3xl font-bold">בחירת חומר</h1>
+      <Divider />
+      <p className="muted">
         בחר את המסכת וטווח הדפים שאתה לומד בישיבה. בלי הרשמה.
       </p>
 
@@ -79,14 +80,12 @@ export default function ChoosePage() {
               key={value}
               type="button"
               onClick={() => setMode(value)}
-              className={`rounded-xl border p-4 text-start ${
-                mode === value
-                  ? "border-amber-700 bg-amber-50 dark:border-amber-500 dark:bg-amber-950"
-                  : "border-stone-300 bg-white dark:border-stone-700 dark:bg-stone-900"
+              className={`option rounded-xl p-4 text-start ${
+                mode === value ? "option-selected" : ""
               }`}
             >
               <span className="block font-bold">{label}</span>
-              <span className="text-sm text-stone-500 dark:text-stone-400">{desc}</span>
+              <span className="muted text-sm">{desc}</span>
             </button>
           ))}
         </div>
@@ -95,14 +94,14 @@ export default function ChoosePage() {
       <button
         type="button"
         onClick={save}
-        className="w-full rounded-xl bg-amber-700 px-6 py-4 text-lg font-bold text-white hover:bg-amber-800"
+        className="btn-gold font-display w-full px-6 py-4 text-xl"
       >
         שמור והתחל
       </button>
       {saved && (
         <p className="text-center">
           נשמר.{" "}
-          <Link href="/session" className="font-bold text-amber-700 dark:text-amber-400">
+          <Link href="/session" className="link-gold">
             לחזרה של היום
           </Link>
         </p>

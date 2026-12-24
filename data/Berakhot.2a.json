@@ -1,0 +1,239 @@
+{
+  "ref": "Berakhot.2a",
+  "heRef": "ברכות ב׳ א",
+  "fetchedAt": "2026-12-24T08:17:50.233Z",
+  "gemara": {
+    "versionTitle": "Wikisource Talmud Bavli",
+    "versionSource": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+    "source": "Wikisource Talmud Bavli via Sefaria",
+    "license": "CC-BY-SA",
+    "segments": [
+      {
+        "ref": "Berakhot.2a",
+        "index": 0,
+        "text": "מתני׳ מאימתי קורין את שמע בערבין. משעה שהכהנים נכנסים לאכול בתרומתן עד סוף האשמורה הראשונה דברי רבי אליעזר.",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 1,
+        "text": "וחכמים אומרים עד חצות.",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 2,
+        "text": "רבן גמליאל אומר עד שיעלה עמוד השחר.",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 3,
+        "text": "מעשה ובאו בניו מבית המשתה אמרו לו לא קרינו את שמע אמר להם אם לא עלה עמוד השחר חייבין אתם לקרות ולא זו בלבד אמרו אלא כל מה שאמרו חכמים עד חצות מצותן עד שיעלה עמוד השחר",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 4,
+        "text": "הקטר חלבים ואברים מצותן עד שיעלה עמוד השחר וכל הנאכלים ליום אחד מצותן עד שיעלה עמוד השחר אם כן למה אמרו חכמים עד חצות כדי להרחיק אדם מן העבירה:",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 5,
+        "text": "גמ׳ תנא היכא קאי דקתני מאימתי",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 6,
+        "text": "ותו מאי שנא דתני בערבית ברישא לתני דשחרית ברישא",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 7,
+        "text": "תנא אקרא קאי דכתיב בשכבך ובקומך והכי קתני זמן קריאת שמע דשכיבה אימת משעה שהכהנים נכנסין לאכול בתרומתן",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 8,
+        "text": "ואי בעית אימא יליף מברייתו של עולם דכתיב ויהי ערב ויהי בקר יום אחד",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 9,
+        "text": "אי הכי סיפא דקתני בשחר מברך שתים לפניה ואחת לאחריה ובערב מברך שתים לפניה ושתים לאחריה לתני דערבית ברישא.",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 10,
+        "text": "תנא פתח בערבית והדר תני בשחרית עד דקאי בשחרית פריש מילי דשחרית והדר פריש מילי דערבית:",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 11,
+        "text": "אמר מר משעה שהכהנים נכנסים לאכול בתרומתן. מכדי כהנים אימת קא אכלי תרומה משעת צאת הכוכבים לתני משעת צאת הכוכבים.",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 12,
+        "text": "מלתא אגב אורחיה קמשמע לן כהנים אימת קא אכלי בתרומה משעת צאת הכוכבים והא קמשמע לן דכפרה לא מעכבא כדתניא ובא השמש וטהר ביאת שמשו מעכבתו מלאכול בתרומה ואין כפרתו מעכבתו מלאכול בתרומה.",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      },
+      {
+        "ref": "Berakhot.2a",
+        "index": 13,
+        "text": "וממאי דהאי ובא השמש ביאת השמש והאי וטהר טהר יומא",
+        "source": "Wikisource Talmud Bavli via Sefaria",
+        "license": "CC-BY-SA"
+      }
+    ]
+  },
+  "rashi": {
+    "versionTitle": "Vilna Edition",
+    "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+    "source": "Rashi, Vilna Edition via Sefaria",
+    "license": "Public Domain",
+    "segments": [
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 0,
+        "text": "מאימתי קורין את שמע בערבין. משעה שהכהנים נכנסים לאכול בתרומתן – כהנים שנטמאו וטבלו והעריב שמשן והגיע עתם לאכול בתרומה:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 1,
+        "text": "עד סוף האשמורה הראשונה – שליש הלילה כדמפרש בגמרא (דף ג.) ומשם ואילך עבר זמן דלא מקרי תו זמן שכיבה ולא קרינן ביה בשכבך ומקמי הכי נמי לאו זמן שכיבה לפיכך הקורא קודם לכן לא יצא ידי חובתו. אם כן למה קורין אותה בבית הכנסת כדי לעמוד בתפלה מתוך דברי תורה והכי תניא בבריי' בברכות ירושלמי. ולפיכך חובה עלינו לקרותה משתחשך. ובקריאת פרשה ראשונה שאדם קורא על מטתו יצא:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 2,
+        "text": "עד שיעלה עמוד השחר – שכל הלילה קרוי זמן שכיבה:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 3,
+        "text": "הקטר חלבים ואברים – של קרבנות שנזרק דמן ביום:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 4,
+        "text": "מצותן – להעלות כל הלילה ואינן נפסלים בלינה עד שיעלה עמוד השחר והן למטה מן המזבח דכתיב ולא ילין לבקר (שמות ל״ד:כ״ה):",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 5,
+        "text": "חלבים – של כל קרבנות:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 6,
+        "text": "אברים – של עולה:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 7,
+        "text": "וכל הנאכלים ליום אחד – כגון חטאת ואשם וכבשי עצרת ומנחות ותודה:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 8,
+        "text": "מצותן – זמן אכילתן:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 9,
+        "text": "עד שיעלה עמוד השחר – והוא מביאן להיות נותר דכתיב בתודה לא יניח ממנו עד בקר (ויקרא ז׳:ט״ו) וכלם מתודה ילמדו:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 10,
+        "text": "אם כן למה אמרו חכמים עד חצות – בקריאת שמע ובאכילת קדשים:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 11,
+        "text": "כדי להרחיק אדם מן העבירה – ואסרום באכילה קודם זמנן כדי שלא יבא לאוכלן לאחר עמוד השחר ויתחייב כרת וכן בקריאת שמע לזרז את האדם שלא יאמר יש לי עוד שהות ובתוך כך יעלה עמוד השחר ועבר לו הזמן. והקטר חלבים דקתני הכא לא אמרו בו חכמים עד חצות כלל ולא נקט להו הכא אלא להודיע שכל דבר הנוהג בלילה כשר כל הלילה. והכי נמי תנן בפרק שני דמגילה (דף כ:) כל הלילה כשר לקצירת העומר ולהקטר חלבים ואברים:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 12,
+        "text": "היכא קאי – מהיכא קא סליק דתנא ביה חובת קריאת שמע שהתחיל לשאול כאן זמן הקריאה:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 13,
+        "text": "אקרא קאי – ושם למד חובת הקריאה:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 14,
+        "text": "ואי בעית אימא – הא דתנא ערבין ברישא יליף מברייתו של עולם:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 15,
+        "text": "והדר תנא בשחרית – מאימתי קורין את שמע בשחרית:",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      },
+      {
+        "ref": "Rashi_on_Berakhot.2a",
+        "index": 16,
+        "text": "משעת צאת הכוכבים – שהוא גמר ביאת השמש כדיליף לקמן (עמוד ב):",
+        "source": "Rashi, Vilna Edition via Sefaria",
+        "license": "Public Domain"
+      }
+    ]
+  },
+  "rashiRejectReason": null
+}

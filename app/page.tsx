@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { sampleStats } from "@/lib/sample-data";
 import { MAX_REVIEWS_PER_SESSION } from "@/lib/session";
+import { currentDaf } from "@/lib/daf-data";
 
 export default function HomePage() {
   const due = sampleStats.dueReviews;
@@ -49,9 +50,25 @@ export default function HomePage() {
         </div>
       </section>
 
-      <p className="text-sm text-stone-500 dark:text-stone-400">
-        שלב 1: שלד עם נתוני דוגמה מברכות ב. טקסט אמיתי מ-Sefaria יגיע בשלב 2.
-      </p>
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+        <h2 className="mb-1 font-bold">הדף שלי: {currentDaf.heRef}</h2>
+        <p className="mb-3 text-sm text-stone-500 dark:text-stone-400">
+          {currentDaf.gemara.segments.length} מקטעים, טקסט אמיתי מגרסת Wikisource
+          Talmud Bavli דרך Sefaria (CC BY-SA), שמור במטמון בפרויקט.
+        </p>
+        <details>
+          <summary className="cursor-pointer font-medium text-amber-700 dark:text-amber-400">
+            הצג את טקסט הדף
+          </summary>
+          <ol className="mt-3 space-y-3">
+            {currentDaf.gemara.segments.map((seg) => (
+              <li key={seg.index} className="gemara-text">
+                {seg.text}
+              </li>
+            ))}
+          </ol>
+        </details>
+      </section>
     </div>
   );
 }

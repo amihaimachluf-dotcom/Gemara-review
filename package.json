@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "validate-quotes": "node scripts/validate-quotes.mjs"
+    "validate-quotes": "node scripts/validate-quotes.mjs",
+    "fetch-daf": "node scripts/fetch-daf.mjs"
   },
   "dependencies": {
     "next": "^15.3.0",

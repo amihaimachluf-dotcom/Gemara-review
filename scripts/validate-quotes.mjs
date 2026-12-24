@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Validate that every exercise sourceQuote appears in its segment text.
+ * Validate that every exercise sourceQuote appears in its segment text,
+ * using the REAL cached segments from data/Berakhot.2a.json (stage 2).
  * Quotes containing "..." are checked part by part.
  * Normalization: strip HTML, punctuation (. : ׳) and collapse whitespace,
  * so vocalization-free quotes match the Wikisource segment text.
@@ -19,13 +20,11 @@ const normalize = (s) =>
     .replace(/\s+/g, " ")
     .trim();
 
-// Segments: index -> text
-const segments = new Map();
-for (const m of src.matchAll(/index:\s*(\d+),\s*\n\s*text:\s*"([^"]+)"/g)) {
-  segments.set(Number(m[1]), m[2]);
-}
+// Segments: index -> text, from the cached daf JSON (real Wikisource text)
+const cache = JSON.parse(readFileSync(join(root, "data/Berakhot.2a.json"), "utf8"));
+const segments = new Map(cache.gemara.segments.map((s) => [s.index, s.text]));
 if (segments.size === 0) {
-  console.error("FAIL: no segments parsed from lib/sample-data.ts");
+  console.error("FAIL: no segments in data/Berakhot.2a.json");
   process.exit(1);
 }
 

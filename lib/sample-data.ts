@@ -1,70 +1,12 @@
 import { buildWhoSaidOptions } from "./session";
-import type { Exercise, Segment } from "./types";
+import type { Exercise } from "./types";
 
 /**
- * Stage 1 sample data only (Berakhot 2a).
- * Real text fetching from Sefaria (Wikisource version, license-checked)
- * arrives in stage 2. Quotes below are from the Mishnah/Gemara text itself.
+ * Exercises for Berakhot 2a. Segment text itself is the real cached text
+ * in data/Berakhot.2a.json (see lib/daf-data.ts); segmentIndexes below
+ * point into it, and scripts/validate-quotes.mjs checks every sourceQuote
+ * against those real segments.
  */
-
-export const sampleSegments: Segment[] = [
-  {
-    ref: "Berakhot.2a",
-    index: 0,
-    text: "מתני׳ מאימתי קורין את שמע בערבין. משעה שהכהנים נכנסים לאכול בתרומתן עד סוף האשמורה הראשונה דברי רבי אליעזר.",
-    type: "mishnah",
-    source: "Wikisource Talmud Bavli via Sefaria",
-    license: "CC BY-SA",
-  },
-  {
-    ref: "Berakhot.2a",
-    index: 1,
-    text: "וחכמים אומרים עד חצות.",
-    type: "mishnah",
-    source: "Wikisource Talmud Bavli via Sefaria",
-    license: "CC BY-SA",
-  },
-  {
-    ref: "Berakhot.2a",
-    index: 2,
-    text: "רבן גמליאל אומר עד שיעלה עמוד השחר.",
-    type: "mishnah",
-    source: "Wikisource Talmud Bavli via Sefaria",
-    license: "CC BY-SA",
-  },
-  {
-    ref: "Berakhot.2a",
-    index: 5,
-    text: "גמ׳ תנא היכא קאי דקתני מאימתי",
-    type: "kushia",
-    source: "Wikisource Talmud Bavli via Sefaria",
-    license: "CC BY-SA",
-  },
-  {
-    ref: "Berakhot.2a",
-    index: 6,
-    text: "ותו מאי שנא דתני בערבית ברישא לתני דשחרית ברישא",
-    type: "kushia",
-    source: "Wikisource Talmud Bavli via Sefaria",
-    license: "CC BY-SA",
-  },
-  {
-    ref: "Berakhot.2a",
-    index: 7,
-    text: "תנא אקרא קאי דכתיב בשכבך ובקומך והכי קתני זמן קריאת שמע דשכיבה אימת משעה שהכהנים נכנסין לאכול בתרומתן",
-    type: "terutz",
-    source: "Wikisource Talmud Bavli via Sefaria",
-    license: "CC BY-SA",
-  },
-  {
-    ref: "Berakhot.2a",
-    index: 8,
-    text: "ואי בעית אימא יליף מברייתו של עולם דכתיב ויהי ערב ויהי בקר יום אחד",
-    type: "terutz",
-    source: "Wikisource Talmud Bavli via Sefaria",
-    license: "CC BY-SA",
-  },
-];
 
 const whoSaidOptions = buildWhoSaidOptions({
   correctSpeaker: "רבי אליעזר",

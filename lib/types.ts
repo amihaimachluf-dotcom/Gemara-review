@@ -11,7 +11,8 @@ export interface Segment {
   ref: string;
   index: number;
   text: string;
-  type: SegmentType;
+  /** Tagging (mishnah/kushia/...) arrives in stage 3. */
+  type?: SegmentType;
   speaker?: string;
   source: string;
   license: string;
